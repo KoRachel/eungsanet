@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>응사넷 · 동문수첩</title>
   <meta name="description" content="중앙대학교 심리서비스대학원 응용사회심리학과 동문수첩">
   <meta property="og:type" content="website">
@@ -10,8 +10,7 @@
   <meta property="og:description" content="중앙대학교 심리서비스대학원 응용사회심리학과 동문수첩">
   <meta property="og:url" content="https://korachel.github.io/eungsanet/">
   <meta name="theme-color" content="#1d3557">
-  <meta http-equiv="refresh" content="0; url=https://script.google.com/macros/s/AKfycbwLkpNwRm3tcwDAbC0L1XK4QLYPVjtb-gntKLLlfOJmoqK2ozBK7W3OogAfAco62jUeUw/exec">
-  <script>window.location.replace("https://script.google.com/macros/s/AKfycbwLkpNwRm3tcwDAbC0L1XK4QLYPVjtb-gntKLLlfOJmoqK2ozBK7W3OogAfAco62jUeUw/exec");</script>
+  <meta http-equiv="refresh" content="3; url=https://script.google.com/macros/s/AKfycbwLkpNwRm3tcwDAbC0L1XK4QLYPVjtb-gntKLLlfOJmoqK2ozBK7W3OogAfAco62jUeUw/exec">
   <style>
     * { box-sizing: border-box; }
     html, body { height: 100%; margin: 0; }
@@ -20,7 +19,8 @@
       align-items: center;
       justify-content: center;
       min-height: 100vh;
-      padding: 24px;
+      min-height: 100dvh;
+      padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
       background: #f4f6f9;
       color: #1d3557;
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
@@ -29,8 +29,8 @@
     }
     .card {
       width: 100%;
-      max-width: 360px;
-      padding: 40px 28px 32px;
+      max-width: 380px;
+      padding: 36px 24px 28px;
       background: #ffffff;
       border-radius: 20px;
       box-shadow: 0 10px 30px rgba(29, 53, 87, 0.10);
@@ -38,7 +38,7 @@
     .mark {
       width: 56px;
       height: 56px;
-      margin: 0 auto 18px;
+      margin: 0 auto 16px;
       border-radius: 16px;
       background: #1d3557;
       color: #ffffff;
@@ -54,34 +54,48 @@
       letter-spacing: -0.4px;
     }
     .desc {
-      margin: 0 0 24px;
+      margin: 0 0 22px;
       font-size: 13px;
       line-height: 1.55;
       color: #5c6b7f;
       word-break: keep-all;
     }
     .moving {
-      margin: 0 0 20px;
+      margin: 0 0 18px;
       font-size: 14px;
+      line-height: 1.55;
       color: #1d3557;
+      word-break: keep-all;
+    }
+    .moving-sub {
+      display: block;
+      margin-top: 2px;
+      font-size: 12.5px;
+      color: #5c6b7f;
     }
     .btn {
       display: block;
       width: 100%;
-      padding: 14px 16px;
+      padding: 15px 16px;
       border-radius: 12px;
       background: #1d3557;
       color: #ffffff;
-      font-size: 15px;
-      font-weight: 600;
+      font-size: 15.5px;
+      font-weight: 700;
       text-decoration: none;
+      box-shadow: 0 4px 12px rgba(29, 53, 87, 0.18);
+      -webkit-tap-highlight-color: transparent;
     }
     .btn:active { background: #14263f; }
     .hint {
-      margin: 14px 0 0;
+      margin: 18px 0 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #f4f6f9;
       font-size: 12px;
-      line-height: 1.5;
-      color: #8a97a8;
+      line-height: 1.6;
+      color: #5c6b7f;
+      text-align: left;
       word-break: keep-all;
     }
   </style>
@@ -91,9 +105,20 @@
     <div class="mark" aria-hidden="true">응</div>
     <h1>응사넷 · 동문수첩</h1>
     <p class="desc">중앙대학교 심리서비스대학원<br>응용사회심리학과 동문수첩</p>
-    <p class="moving">응사넷 · 동문수첩으로 이동 중입니다…</p>
-    <a class="btn" href="https://script.google.com/macros/s/AKfycbwLkpNwRm3tcwDAbC0L1XK4QLYPVjtb-gntKLLlfOJmoqK2ozBK7W3OogAfAco62jUeUw/exec">바로 열기</a>
-    <p class="hint">자동으로 이동하지 않으면 위 버튼을 눌러 주세요.</p>
+    <p class="moving" role="status" aria-live="polite">
+      응사넷으로 이동 중입니다…
+      <span class="moving-sub">자동으로 열리지 않으면 아래 버튼을 눌러 주세요.</span>
+    </p>
+    <a class="btn" href="https://script.google.com/macros/s/AKfycbwLkpNwRm3tcwDAbC0L1XK4QLYPVjtb-gntKLLlfOJmoqK2ozBK7W3OogAfAco62jUeUw/exec">응사넷 바로 열기</a>
+    <p class="hint">로그인 상태가 잘 유지되도록 카카오톡 우측 하단 [⋯ → 다른 브라우저로 열기(Safari/Chrome)] 후 ‘홈 화면에 추가’해 두시면 훨씬 편해요.</p>
   </main>
+  <script>
+    (function () {
+      var target = "https://script.google.com/macros/s/AKfycbwLkpNwRm3tcwDAbC0L1XK4QLYPVjtb-gntKLLlfOJmoqK2ozBK7W3OogAfAco62jUeUw/exec";
+      setTimeout(function () {
+        window.location.replace(target);
+      }, 1200);
+    })();
+  </script>
 </body>
 </html>
