@@ -24,24 +24,25 @@
   <meta name="theme-color" content="#1d3557">
   <style>
     * { box-sizing: border-box; }
-    html, body { height: 100%; margin: 0; }
+    html, body { min-height: 100%; margin: 0; }
     body {
       display: flex;
       align-items: center;
       justify-content: center;
       min-height: 100vh;
       min-height: 100dvh;
-      padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
+      padding: 24px 16px calc(24px + env(safe-area-inset-bottom));
       background: #f4f6f9;
       color: #1d3557;
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
       -webkit-font-smoothing: antialiased;
       text-align: center;
+      word-break: keep-all;
     }
     .card {
       width: 100%;
-      max-width: 380px;
-      padding: 36px 24px 28px;
+      max-width: 400px;
+      padding: 32px 22px 26px;
       background: #ffffff;
       border-radius: 20px;
       box-shadow: 0 10px 30px rgba(29, 53, 87, 0.10);
@@ -62,78 +63,89 @@
     }
     .desc {
       margin: 0 0 22px;
-      font-size: 13px;
+      font-size: 13.5px;
       line-height: 1.55;
-      color: #5c6b7f;
-      word-break: keep-all;
+      color: #4a596d;
     }
-    .moving {
-      margin: 0 0 18px;
+    .lead {
+      margin: 0 0 12px;
       font-size: 14px;
       line-height: 1.55;
-      color: #1d3557;
-      word-break: keep-all;
+      color: #33475f;
     }
-    .moving-sub {
-      display: block;
-      margin-top: 2px;
-      font-size: 12.5px;
-      color: #5c6b7f;
+    .moving {
+      display: none;
+      margin: 0 0 16px;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.55;
+      color: #1d3557;
     }
     .btn {
       display: block;
       width: 100%;
-      padding: 15px 16px;
+      padding: 16px 16px;
       border-radius: 12px;
       background: #1d3557;
       color: #ffffff;
-      font-size: 15.5px;
+      font-size: 17px;
       font-weight: 700;
+      letter-spacing: -0.2px;
       text-decoration: none;
       box-shadow: 0 4px 12px rgba(29, 53, 87, 0.18);
       -webkit-tap-highlight-color: transparent;
     }
     .btn:active { background: #14263f; }
-    .btn-sub {
-      display: block;
-      width: 100%;
-      margin-top: 10px;
-      padding: 11px 14px;
-      border: 1px solid #d5dce6;
-      border-radius: 12px;
-      background: #ffffff;
-      color: #5c6b7f;
-      font: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .btn-sub:active { background: #f4f6f9; }
-    .btn-sub[hidden] { display: none; }
-    .noscript-note {
-      margin: 12px 0 0;
-      font-size: 12px;
-      line-height: 1.55;
-      color: #8a5a00;
-      word-break: keep-all;
-    }
-    .hint {
-      margin: 18px 0 0;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: #f4f6f9;
-      font-size: 12px;
-      line-height: 1.6;
-      color: #5c6b7f;
+    .guide {
+      margin: 20px 0 0;
+      padding: 16px 14px 14px;
+      border: 1px solid #dbe4f0;
+      border-radius: 14px;
+      background: #eef3fa;
       text-align: left;
-      word-break: keep-all;
     }
-    .hint a {
+    .guide-title {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: -0.2px;
+      color: #14263f;
+    }
+    .guide-intro {
+      margin: 0 0 12px;
+      font-size: 14px;
+      line-height: 1.62;
+      color: #24364d;
+    }
+    .guide-item {
+      margin: 0 0 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #ffffff;
+    }
+    .guide-item:last-child { margin-bottom: 0; }
+    .guide-label {
+      margin: 0 0 3px;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.5;
       color: #1d3557;
-      font-weight: 600;
-      word-break: break-all;
     }
+    .guide-steps {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #24364d;
+    }
+    .guide-steps strong {
+      font-weight: 700;
+      color: #14263f;
+    }
+    .go-mode .desc,
+    .go-mode .lead,
+    .go-mode .guide { display: none; }
+    .go-mode .moving { display: block; }
   </style>
 </head>
 <body>
@@ -141,58 +153,40 @@
     <img class="mark-img" src="/eungsanet/icon-192.png" alt="응사넷 아이콘" width="72" height="72">
     <h1>응사넷 · 동문수첩</h1>
     <p class="desc">중앙대학교 심리서비스대학원<br>응용사회심리학과 동문수첩</p>
-    <p class="moving" role="status" aria-live="polite">
-      <span id="statusText">응사넷으로 이동 중입니다…</span>
-      <span class="moving-sub" id="subText">자동으로 열리지 않으면 아래 버튼을 눌러 주세요.</span>
-    </p>
-    <a class="btn" href="https://script.google.com/macros/s/AKfycbwLkpNwRm3tcwDAbC0L1XK4QLYPVjtb-gntKLLlfOJmoqK2ozBK7W3OogAfAco62jUeUw/exec">응사넷 바로 열기</a>
-    <button type="button" class="btn-sub" id="pauseBtn">자동 이동 멈추기 (홈 화면 추가용)</button>
-    <noscript>
-      <p class="noscript-note">JavaScript가 꺼져 있어 자동으로 이동하지 않아요. 위의 ‘응사넷 바로 열기’ 버튼을 눌러 주세요.</p>
-    </noscript>
-    <p class="hint">로그인 상태가 잘 유지되도록 카카오톡 우측 하단 [⋯ → 다른 브라우저로 열기(Safari/Chrome)] 후 ‘홈 화면에 추가’해 두시면 훨씬 편해요.<br>홈 화면에 추가할 때는 <a href="/eungsanet/?stay=1">https://korachel.github.io/eungsanet/?stay=1</a> 로 열면 자동 이동 없이 멈춰 있어요.</p>
+    <p class="moving" role="status" aria-live="polite">응사넷으로 바로 이동하고 있어요…</p>
+    <p class="lead">아래 버튼을 누르면 응사넷 동문수첩이 열립니다.</p>
+    <a class="btn" href="https://script.google.com/macros/s/AKfycbwLkpNwRm3tcwDAbC0L1XK4QLYPVjtb-gntKLLlfOJmoqK2ozBK7W3OogAfAco62jUeUw/exec">응사넷 들어가기</a>
+    <section class="guide" id="guideBox" aria-labelledby="guideTitle">
+      <h2 class="guide-title" id="guideTitle">휴대폰 바탕화면에 꺼내 두는 법</h2>
+      <p class="guide-intro">따로 앱을 설치(다운로드)하지 않아도 됩니다! 인터넷 화면을 휴대폰 바탕화면에 아이콘처럼 꺼내 두면, 다음부터는 아이콘만 눌러 바로 열 수 있어요.</p>
+      <div class="guide-item">
+        <p class="guide-label">갤럭시 (안드로이드)</p>
+        <p class="guide-steps">카톡으로 열렸다면 오른쪽 아래 <strong>⋯</strong> → <strong>다른 브라우저로 열기</strong> → 오른쪽 위 <strong>⋮</strong> → <strong>홈 화면에 추가</strong></p>
+      </div>
+      <div class="guide-item">
+        <p class="guide-label">아이폰</p>
+        <p class="guide-steps">카톡으로 열렸다면 오른쪽 아래 <strong>⋯</strong> → <strong>Safari로 열기</strong> → 화면 아래 <strong>공유(□↑)</strong> → <strong>홈 화면에 추가</strong></p>
+      </div>
+    </section>
   </main>
   <script>
     (function () {
       var target = "https://script.google.com/macros/s/AKfycbwLkpNwRm3tcwDAbC0L1XK4QLYPVjtb-gntKLLlfOJmoqK2ozBK7W3OogAfAco62jUeUw/exec";
-      var statusText = document.getElementById("statusText");
-      var subText = document.getElementById("subText");
-      var pauseBtn = document.getElementById("pauseBtn");
-      var timer = null;
-      var ticker = null;
-
-      function showPaused() {
-        if (timer !== null) { clearTimeout(timer); timer = null; }
-        if (ticker !== null) { clearInterval(ticker); ticker = null; }
-        statusText.textContent = "자동 이동을 멈췄어요. 브라우저 메뉴(⋮ 또는 공유) → ‘홈 화면에 추가’를 눌러 주세요!";
-        subText.textContent = "추가가 끝나면 위의 ‘응사넷 바로 열기’를 눌러 주세요.";
-        pauseBtn.hidden = true;
-      }
-
-      var params = new URLSearchParams(window.location.search);
-      var paused = params.get("stay") === "1" || params.get("home") === "1" || params.get("add") === "1";
-
-      pauseBtn.addEventListener("click", showPaused);
-
-      if (paused) {
-        showPaused();
-        return;
-      }
-
-      var deadline = Date.now() + 3000;
-      function tick() {
-        var left = Math.ceil((deadline - Date.now()) / 1000);
-        if (left < 1) { left = 1; }
-        statusText.textContent = left + "초 후 자동으로 열립니다…";
-      }
-      tick();
-      ticker = setInterval(tick, 250);
-      timer = setTimeout(function () {
-        clearInterval(ticker);
-        ticker = null;
-        timer = null;
+      var isGo = false;
+      try {
+        var params = new URLSearchParams(window.location.search);
+        isGo = params.get("go") === "1";
+      } catch (e) {}
+      try {
+        if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) {
+          isGo = true;
+        }
+      } catch (e) {}
+      if (!isGo) { return; }
+      document.documentElement.className += " go-mode";
+      setTimeout(function () {
         window.location.replace(target);
-      }, 3000);
+      }, 150);
     })();
   </script>
 </body>

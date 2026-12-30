@@ -2,7 +2,7 @@
   "name": "응사넷 · 동문수첩",
   "short_name": "응사넷",
   "description": "중앙대학교 심리서비스대학원 응용사회심리학과 동문수첩",
-  "start_url": "/eungsanet/",
+  "start_url": "/eungsanet/?go=1",
   "scope": "/eungsanet/",
   "display": "standalone",
   "background_color": "#f4f6f9",
