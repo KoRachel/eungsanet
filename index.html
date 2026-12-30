@@ -22,7 +22,6 @@
   <meta name="twitter:description" content="중앙대학교 심리서비스대학원 응용사회심리학과 동문수첩">
   <meta name="twitter:image" content="https://korachel.github.io/eungsanet/og-image.png">
   <meta name="theme-color" content="#1d3557">
-  <meta http-equiv="refresh" content="3; url=https://script.google.com/macros/s/AKfycbwLkpNwRm3tcwDAbC0L1XK4QLYPVjtb-gntKLLlfOJmoqK2ozBK7W3OogAfAco62jUeUw/exec">
   <style>
     * { box-sizing: border-box; }
     html, body { height: 100%; margin: 0; }
@@ -47,17 +46,13 @@
       border-radius: 20px;
       box-shadow: 0 10px 30px rgba(29, 53, 87, 0.10);
     }
-    .mark {
-      width: 56px;
-      height: 56px;
+    .mark-img {
+      display: block;
+      width: 72px;
+      height: 72px;
       margin: 0 auto 16px;
-      border-radius: 16px;
-      background: #1d3557;
-      color: #ffffff;
-      font-size: 26px;
-      font-weight: 700;
-      line-height: 56px;
-      letter-spacing: -1px;
+      border-radius: 18px;
+      box-shadow: 0 4px 14px rgba(29, 53, 87, 0.18);
     }
     h1 {
       margin: 0 0 6px;
@@ -99,6 +94,30 @@
       -webkit-tap-highlight-color: transparent;
     }
     .btn:active { background: #14263f; }
+    .btn-sub {
+      display: block;
+      width: 100%;
+      margin-top: 10px;
+      padding: 11px 14px;
+      border: 1px solid #d5dce6;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #5c6b7f;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-sub:active { background: #f4f6f9; }
+    .btn-sub[hidden] { display: none; }
+    .noscript-note {
+      margin: 12px 0 0;
+      font-size: 12px;
+      line-height: 1.55;
+      color: #8a5a00;
+      word-break: keep-all;
+    }
     .hint {
       margin: 18px 0 0;
       padding: 12px 14px;
@@ -110,26 +129,70 @@
       text-align: left;
       word-break: keep-all;
     }
+    .hint a {
+      color: #1d3557;
+      font-weight: 600;
+      word-break: break-all;
+    }
   </style>
 </head>
 <body>
   <main class="card">
-    <div class="mark" aria-hidden="true">응</div>
+    <img class="mark-img" src="/eungsanet/icon-192.png" alt="응사넷 아이콘" width="72" height="72">
     <h1>응사넷 · 동문수첩</h1>
     <p class="desc">중앙대학교 심리서비스대학원<br>응용사회심리학과 동문수첩</p>
     <p class="moving" role="status" aria-live="polite">
-      응사넷으로 이동 중입니다…
-      <span class="moving-sub">자동으로 열리지 않으면 아래 버튼을 눌러 주세요.</span>
+      <span id="statusText">응사넷으로 이동 중입니다…</span>
+      <span class="moving-sub" id="subText">자동으로 열리지 않으면 아래 버튼을 눌러 주세요.</span>
     </p>
     <a class="btn" href="https://script.google.com/macros/s/AKfycbwLkpNwRm3tcwDAbC0L1XK4QLYPVjtb-gntKLLlfOJmoqK2ozBK7W3OogAfAco62jUeUw/exec">응사넷 바로 열기</a>
-    <p class="hint">로그인 상태가 잘 유지되도록 카카오톡 우측 하단 [⋯ → 다른 브라우저로 열기(Safari/Chrome)] 후 ‘홈 화면에 추가’해 두시면 훨씬 편해요.</p>
+    <button type="button" class="btn-sub" id="pauseBtn">자동 이동 멈추기 (홈 화면 추가용)</button>
+    <noscript>
+      <p class="noscript-note">JavaScript가 꺼져 있어 자동으로 이동하지 않아요. 위의 ‘응사넷 바로 열기’ 버튼을 눌러 주세요.</p>
+    </noscript>
+    <p class="hint">로그인 상태가 잘 유지되도록 카카오톡 우측 하단 [⋯ → 다른 브라우저로 열기(Safari/Chrome)] 후 ‘홈 화면에 추가’해 두시면 훨씬 편해요.<br>홈 화면에 추가할 때는 <a href="/eungsanet/?stay=1">https://korachel.github.io/eungsanet/?stay=1</a> 로 열면 자동 이동 없이 멈춰 있어요.</p>
   </main>
   <script>
     (function () {
       var target = "https://script.google.com/macros/s/AKfycbwLkpNwRm3tcwDAbC0L1XK4QLYPVjtb-gntKLLlfOJmoqK2ozBK7W3OogAfAco62jUeUw/exec";
-      setTimeout(function () {
+      var statusText = document.getElementById("statusText");
+      var subText = document.getElementById("subText");
+      var pauseBtn = document.getElementById("pauseBtn");
+      var timer = null;
+      var ticker = null;
+
+      function showPaused() {
+        if (timer !== null) { clearTimeout(timer); timer = null; }
+        if (ticker !== null) { clearInterval(ticker); ticker = null; }
+        statusText.textContent = "자동 이동을 멈췄어요. 브라우저 메뉴(⋮ 또는 공유) → ‘홈 화면에 추가’를 눌러 주세요!";
+        subText.textContent = "추가가 끝나면 위의 ‘응사넷 바로 열기’를 눌러 주세요.";
+        pauseBtn.hidden = true;
+      }
+
+      var params = new URLSearchParams(window.location.search);
+      var paused = params.get("stay") === "1" || params.get("home") === "1" || params.get("add") === "1";
+
+      pauseBtn.addEventListener("click", showPaused);
+
+      if (paused) {
+        showPaused();
+        return;
+      }
+
+      var deadline = Date.now() + 3000;
+      function tick() {
+        var left = Math.ceil((deadline - Date.now()) / 1000);
+        if (left < 1) { left = 1; }
+        statusText.textContent = left + "초 후 자동으로 열립니다…";
+      }
+      tick();
+      ticker = setInterval(tick, 250);
+      timer = setTimeout(function () {
+        clearInterval(ticker);
+        ticker = null;
+        timer = null;
         window.location.replace(target);
-      }, 1200);
+      }, 3000);
     })();
   </script>
 </body>
